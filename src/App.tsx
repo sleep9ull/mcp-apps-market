@@ -13,14 +13,12 @@ const initialRegistry = registryData as RegistryDocument;
 
 function getInitialLocale(): Locale {
   try {
-    const saved = localStorage.getItem("mcp_apps_locale");
+    const saved = localStorage.getItem("mcp_apps_lang");
     if (saved === "zh" || saved === "en") return saved;
   } catch {
     // ignore
   }
-  return typeof navigator !== "undefined" && navigator.language.startsWith("zh")
-    ? "zh"
-    : "en";
+  return "en";
 }
 
 function getInitialTheme(): "dark" | "light" {
@@ -63,13 +61,17 @@ export function App() {
     }
   }, [theme]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("mcp_apps_locale", locale);
-    } catch {
-      // ignore
-    }
-  }, [locale]);
+  function toggleLocale() {
+    setLocale((prev) => {
+      const next: Locale = prev === "en" ? "zh" : "en";
+      try {
+        localStorage.setItem("mcp_apps_lang", next);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }
 
   useEffect(() => {
     let active = true;
@@ -106,7 +108,7 @@ export function App() {
         currentPath={path}
         onNavigate={navigate}
         locale={locale}
-        onToggleLocale={() => setLocale((prev) => (prev === "en" ? "zh" : "en"))}
+        onToggleLocale={toggleLocale}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
       />

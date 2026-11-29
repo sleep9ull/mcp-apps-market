@@ -150,11 +150,30 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleLocale}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 font-mono text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
-            title="Switch Language"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 font-mono text-xs transition hover:border-[var(--border-strong)] cursor-pointer"
+            title={locale === "en" ? "Switch to 中文" : "Switch to English"}
+            aria-label={locale === "en" ? "Switch to Chinese" : "Switch to English"}
           >
-            <Globe className="h-3.5 w-3.5" />
-            <span>{locale === "en" ? "中文" : "EN"}</span>
+            <Globe className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+            <span
+              className={
+                locale === "en"
+                  ? "font-semibold text-[var(--text-primary)]"
+                  : "text-[var(--text-muted)]"
+              }
+            >
+              EN
+            </span>
+            <span className="text-[var(--border-strong)]">/</span>
+            <span
+              className={
+                locale === "zh"
+                  ? "font-semibold text-[var(--text-primary)]"
+                  : "text-[var(--text-muted)]"
+              }
+            >
+              中
+            </span>
           </button>
 
           <button
