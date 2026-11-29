@@ -41,10 +41,14 @@ jobs:
           fi
 
       - name: Deploy to Cloudflare Workers (when CLOUDFLARE_API_TOKEN is set)
-        if: ${{ steps.commit.outputs.changed == 'true' && secrets.CLOUDFLARE_API_TOKEN != '' }}
+        if: ${{ steps.commit.outputs.changed == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          npm ci
-          npm run typecheck
-          npm run deploy
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            npm ci
+            npm run typecheck
+            npm run deploy
+          else
+            echo "Registry updated on GitHub (Worker pulls live from GitHub raw). Configure CLOUDFLARE_API_TOKEN secret to also redeploy automatically."
+          fi
