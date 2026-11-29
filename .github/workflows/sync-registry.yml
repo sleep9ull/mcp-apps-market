@@ -1,8 +1,9 @@
-name: Sync MCP Apps Registry
+name: Sync & Discover MCP Apps
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    # 03:00 UTC = 11:00 AM Asia/Shanghai
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,19 +21,30 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Sync registry metadata from GitHub
+      - name: Discover new apps and sync metadata from GitHub
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-registry.mjs
 
-      - name: Commit updated registry if changed
+      - name: Commit and push updated registry if changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet registry/apps.json; then
             git add registry/apps.json
-            git commit -m "chore: sync mcp-apps registry metadata"
+            git commit -m "chore: sync and discover mcp-apps registry"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "No registry changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Deploy to Cloudflare Workers (when CLOUDFLARE_API_TOKEN is set)
+        if: ${{ steps.commit.outputs.changed == 'true' && secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npm ci
+          npm run typecheck
+          npm run deploy

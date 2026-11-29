@@ -15,7 +15,68 @@ export interface Env {
 }
 
 const typedRegistry = registryData as RegistryDocument;
+const GITHUB_REGISTRY_RAW_URL =
+  "https://raw.githubusercontent.com/sleep9ull/mcp-apps-market/main/registry/apps.json";
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+
+async function loadRegistry(forceRefresh = false): Promise<{
+  registry: RegistryDocument;
+  source: "github-live" | "bundled";
+}> {
+  const cache = (caches as unknown as { default?: Cache }).default;
+  const cacheKey = new Request("https://mcp-apps-market.internal/cache/registry-v1");
+
+  if (!forceRefresh && cache) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) {
+        const doc = (await hit.json()) as RegistryDocument;
+        if (doc && Array.isArray(doc.apps) && doc.apps.length > 0) {
+          return { registry: doc, source: "github-live" };
+        }
+      }
+    } catch {
+      // ignore cache errors
+    }
+  }
+
+  try {
+    const fetchUrl = forceRefresh
+      ? `${GITHUB_REGISTRY_RAW_URL}?t=${Date.now()}`
+      : GITHUB_REGISTRY_RAW_URL;
+    const res = await fetch(fetchUrl, {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "mcp-apps-market",
+      },
+    });
+    if (res.ok) {
+      const doc = (await res.json()) as RegistryDocument;
+      if (doc && Array.isArray(doc.apps) && doc.apps.length > 0) {
+        if (cache) {
+          try {
+            await cache.put(
+              cacheKey,
+              new Response(JSON.stringify(doc), {
+                headers: {
+                  "Content-Type": "application/json",
+                  "Cache-Control": "public, max-age=300",
+                },
+              })
+            );
+          } catch {
+            // ignore cache put errors
+          }
+        }
+        return { registry: doc, source: "github-live" };
+      }
+    }
+  } catch {
+    // fallback to bundled snapshot
+  }
+
+  return { registry: typedRegistry, source: "bundled" };
+}
 
 const LOGO_CANDIDATES = [
   "assets/logo.svg",
@@ -170,7 +231,12 @@ function toDisplayName(repoName: string): string {
     .join(" ");
 }
 
-async function handleApps(url: URL, env: Env): Promise<Response> {
+async function handleApps(
+  url: URL,
+  env: Env,
+  registry: RegistryDocument,
+  source: "github-live" | "bundled"
+): Promise<Response> {
   const q = (url.searchParams.get("q") ?? "").trim().toLowerCase();
   const category = url.searchParams.get("category");
   const surface = url.searchParams.get("surface");
@@ -178,7 +244,7 @@ async function handleApps(url: URL, env: Env): Promise<Response> {
   const sort = url.searchParams.get("sort") ?? "featured";
   const wantLive = url.searchParams.get("live") === "1";
 
-  let apps: McpAppEntry[] = [...typedRegistry.apps];
+  let apps: McpAppEntry[] = [...registry.apps];
 
   if (wantLive && env.GITHUB_TOKEN) {
     try {
@@ -285,18 +351,26 @@ async function handleApps(url: URL, env: Env): Promise<Response> {
 
   return jsonResponse(
     {
-      schemaVersion: typedRegistry.schemaVersion,
-      updatedAt: typedRegistry.updatedAt,
+      schemaVersion: registry.schemaVersion,
+      updatedAt: registry.updatedAt,
       count: apps.length,
-      total: typedRegistry.apps.length,
+      total: registry.apps.length,
       apps,
     },
     200,
-    { "Cache-Control": "public, max-age=120" }
+    {
+      "Cache-Control": "public, max-age=120",
+      "X-Registry-Source": source,
+    }
   );
 }
 
-async function handleReadme(request: Request, url: URL, env: Env): Promise<Response> {
+async function handleReadme(
+  request: Request,
+  url: URL,
+  env: Env,
+  registry: RegistryDocument
+): Promise<Response> {
   const repoParam = url.searchParams.get("repo") ?? "";
   const lang = url.searchParams.get("lang") === "zh" ? "zh" : "en";
   const normalized = normalizeRepoInput(repoParam);
@@ -320,7 +394,7 @@ async function handleReadme(request: Request, url: URL, env: Env): Promise<Respo
   }
 
   const [owner, repo] = normalized.split("/");
-  const listed = typedRegistry.apps.find(
+  const listed = registry.apps.find(
     (entry) => entry.id.toLowerCase() === normalized.toLowerCase()
   );
 
@@ -392,7 +466,12 @@ async function handleReadme(request: Request, url: URL, env: Env): Promise<Respo
   return response;
 }
 
-async function handleInspect(request: Request, url: URL, env: Env): Promise<Response> {
+async function handleInspect(
+  request: Request,
+  url: URL,
+  env: Env,
+  registry: RegistryDocument
+): Promise<Response> {
   const rawRepo = url.searchParams.get("repo") ?? "";
   const normalized = normalizeRepoInput(rawRepo);
 
@@ -512,7 +591,7 @@ async function handleInspect(request: Request, url: URL, env: Env): Promise<Resp
     (typeof pluginJson?.name === "string" && pluginJson.name.trim()) || repoData.name;
   const desc = repoData.description || pluginJson?.description || "";
   const combinedText = `${repoData.name} ${desc} ${(repoData.topics ?? []).join(" ")}`;
-  const alreadyListed = typedRegistry.apps.some(
+  const alreadyListed = registry.apps.some(
     (entry) => entry.id.toLowerCase() === repoData.full_name.toLowerCase()
   );
 
@@ -608,30 +687,39 @@ export default {
       });
     }
 
+    const forceRefresh = url.searchParams.get("refresh") === "1";
+
     if (url.pathname === "/api/health") {
+      const { registry, source } = await loadRegistry(forceRefresh);
       return jsonResponse({
         ok: true,
-        count: typedRegistry.apps.length,
-        updatedAt: typedRegistry.updatedAt,
+        count: registry.apps.length,
+        updatedAt: registry.updatedAt,
+        source,
       });
     }
 
     if (url.pathname === "/api/registry.json") {
-      return jsonResponse(typedRegistry, 200, {
+      const { registry, source } = await loadRegistry(forceRefresh);
+      return jsonResponse(registry, 200, {
         "Cache-Control": "public, max-age=300",
+        "X-Registry-Source": source,
       });
     }
 
     if (url.pathname === "/api/apps") {
-      return handleApps(url, env);
+      const { registry, source } = await loadRegistry(forceRefresh);
+      return handleApps(url, env, registry, source);
     }
 
     if (url.pathname === "/api/readme") {
-      return handleReadme(request, url, env);
+      const { registry } = await loadRegistry(forceRefresh);
+      return handleReadme(request, url, env, registry);
     }
 
     if (url.pathname === "/api/inspect") {
-      return handleInspect(request, url, env);
+      const { registry } = await loadRegistry(forceRefresh);
+      return handleInspect(request, url, env, registry);
     }
 
     if (url.pathname.startsWith("/api/")) {
