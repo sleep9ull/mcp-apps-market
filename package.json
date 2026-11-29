@@ -1,0 +1,35 @@
+{
+  "name": "mcp-apps-market",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Open directory of MCP Apps for Google Antigravity — inspired by skills.sh, deployed on Cloudflare Workers",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "typecheck": "tsc --noEmit",
+    "sync:registry": "node scripts/sync-registry.mjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.6",
+    "lucide-react": "^0.511.0",
+    "marked": "^15.0.12",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.7",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/dompurify": "^3.2.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "cf": "^1.0.0-rc.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.3",
+    "vite": "^8.4.0"
+  }
+}

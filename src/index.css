@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #fafafa;
+  --bg-elevated: #f4f4f5;
+  --bg-hover: #f4f4f5;
+  --bg-code: #f4f4f5;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent-solid: #09090b;
+  --accent-solid-text: #fafafa;
+  --grid-line: rgba(9, 9, 11, 0.045);
+}
+
+html.dark {
+  --bg-canvas: #000000;
+  --bg-surface: #09090b;
+  --bg-elevated: #111113;
+  --bg-hover: #18181b;
+  --bg-code: #0c0c0e;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-solid: #fafafa;
+  --accent-solid-text: #09090b;
+  --grid-line: rgba(255, 255, 255, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 0%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 0%, #000 50%, transparent 100%);
+}
+
+/* GitHub-style README prose inside AppDetailPage */
+.md-prose {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  word-wrap: break-word;
+}
+
+.md-prose h1,
+.md-prose h2,
+.md-prose h3,
+.md-prose h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.md-prose h1 {
+  font-size: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.md-prose h2 {
+  font-size: 1.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.md-prose h3 {
+  font-size: 1.05rem;
+}
+
+.md-prose p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.md-prose p:has(> img),
+.md-prose p:has(> a > img) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.md-prose a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.md-prose a:hover {
+  text-decoration-color: var(--text-primary);
+}
+
+.md-prose ul,
+.md-prose ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+}
+
+.md-prose ul {
+  list-style-type: disc;
+}
+
+.md-prose ol {
+  list-style-type: decimal;
+}
+
+.md-prose li {
+  margin: 0.3rem 0;
+}
+
+.md-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.md-prose code {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 0.12rem 0.38rem;
+  font-size: 0.825em;
+  color: var(--text-primary);
+}
+
+.md-prose pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.md-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.md-prose blockquote {
+  margin: 1rem 0;
+  padding: 0.4rem 1rem;
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border-radius: 0 8px 8px 0;
+}
+
+.md-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.5rem 0;
+}
+
+.md-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.md-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.md-prose th,
+.md-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.md-prose th {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.md-prose [align="center"] {
+  text-align: center;
+  justify-content: center;
+}

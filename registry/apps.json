@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-29T09:50:07.917Z",
+  "count": 17,
+  "apps": [
+    {
+      "id": "sleep9ull/antigravity-worktree-review",
+      "owner": "sleep9ull",
+      "repo": "antigravity-worktree-review",
+      "name": "Worktree Review",
+      "pluginName": "worktree-review",
+      "tagline": "Multi-repo & custom Git worktree diff, commit, and GitHub PR reviewer side panel",
+      "taglineZh": "多仓库与自定义 Git Worktree Diff、提交及 GitHub PR 审查侧边栏",
+      "description": "Multi-repo & custom Git worktree diff, commit, and GitHub PR reviewer MCP App for Antigravity",
+      "category": "git-review",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "tags": [
+        "git",
+        "worktree",
+        "diff",
+        "github-pr",
+        "code-review"
+      ],
+      "featured": true,
+      "verified": true,
+      "repoUrl": "https://github.com/sleep9ull/antigravity-worktree-review",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-28T14:28:23Z",
+      "latestRelease": "v0.1.1",
+      "hasInstallScript": true,
+      "installCommand": "curl -fsSL https://raw.githubusercontent.com/sleep9ull/antigravity-worktree-review/main/install.sh | bash",
+      "cloneCommand": "git clone https://github.com/sleep9ull/antigravity-worktree-review.git ~/.gemini/config/plugins/worktree-review",
+      "logoUrl": "https://raw.githubusercontent.com/sleep9ull/antigravity-worktree-review/main/assets/logo.svg",
+      "previewUrl": "https://raw.githubusercontent.com/sleep9ull/antigravity-worktree-review/main/assets/preview.jpg"
+    },
+    {
+      "id": "q1uuuu/agy-context",
+      "owner": "q1uuuu",
+      "repo": "agy-context",
+      "name": "AGY Context",
+      "pluginName": "agy-context",
+      "tagline": "Real-time context window and usage inspection plugin for Antigravity",
+      "taglineZh": "为 Antigravity 打造的上下文窗口与用量实时查看插件",
+      "description": "A context plugin designed for Antigravity",
+      "category": "telemetry",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "context",
+        "tokens",
+        "monitor",
+        "quota"
+      ],
+      "featured": true,
+      "verified": true,
+      "repoUrl": "https://github.com/q1uuuu/agy-context",
+      "homepageUrl": "",
+      "defaultBranch": "master",
+      "language": "HTML",
+      "license": "Apache-2.0",
+      "stars": 43,
+      "forks": 2,
+      "updatedAt": "2026-11-28T04:09:48Z",
+      "latestRelease": "v26.4.0",
+      "hasInstallScript": true,
+      "installCommand": "curl -fsSL https://raw.githubusercontent.com/q1uuuu/agy-context/master/install.sh | bash",
+      "cloneCommand": "git clone https://github.com/q1uuuu/agy-context.git ~/.gemini/config/plugins/agy-context",
+      "logoUrl": "https://raw.githubusercontent.com/q1uuuu/agy-context/master/assets/logo.svg",
+      "previewUrl": "https://raw.githubusercontent.com/q1uuuu/agy-context/master/assets/preview.jpg"
+    },
+    {
+      "id": "Lyl101010/antigravity-codex-monitor",
+      "owner": "Lyl101010",
+      "repo": "antigravity-codex-monitor",
+      "name": "Codex Monitor",
+      "pluginName": "antigravity-codex-monitor",
+      "tagline": "Native Codex real-time worker collaboration monitor (commands, diffs, tokens)",
+      "taglineZh": "Antigravity 原生 Codex 实时协作监控面板（命令 / Diff / Token）",
+      "description": "Native MCP App side-pane monitor & cross-platform codex-worker plugin for Antigravity — Antigravity 原生 Codex 实时协作监控面板（实时命令 / Diff / Token，零 CDP 侵入）",
+      "category": "workflow",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "codex",
+        "worker",
+        "diff",
+        "tokens",
+        "collaboration"
+      ],
+      "featured": true,
+      "verified": true,
+      "repoUrl": "https://github.com/Lyl101010/antigravity-codex-monitor",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 20,
+      "forks": 1,
+      "updatedAt": "2026-11-28T08:05:37Z",
+      "latestRelease": "v1.1.2",
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/Lyl101010/antigravity-codex-monitor.git ~/.gemini/config/plugins/antigravity-codex-monitor",
+      "cloneCommand": "git clone https://github.com/Lyl101010/antigravity-codex-monitor.git ~/.gemini/config/plugins/antigravity-codex-monitor",
+      "logoUrl": null,
+      "previewUrl": null
+    },
+    {
+      "id": "ShZbz/antigravity-dashboard",
+      "owner": "ShZbz",
+      "repo": "antigravity-dashboard",
+      "name": "Antigravity Dashboard",
+      "pluginName": "antigravity-pulse",
+      "tagline": "Real-time token telemetry, quota tracker & Rust-accelerated usage ledger",
+      "taglineZh": "实时 Token 遥测、配额追踪与 Rust 加速的用量账本仪表盘",
+      "description": "Real-time token telemetry, quota tracker & Rust-accelerated usage ledger for Google Antigravity Desktop, IDE, and CLI.",
+      "category": "telemetry",
+      "surfaces": [
+        "aux_pane",
+        "global"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "telemetry",
+        "quota",
+        "rust",
+        "usage-ledger"
+      ],
+      "featured": true,
+      "verified": true,
+      "repoUrl": "https://github.com/ShZbz/antigravity-dashboard",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 18,
+      "forks": 1,
+      "updatedAt": "2026-11-28T06:47:06Z",
+      "latestRelease": "v0.12.8",
+      "hasInstallScript": true,
+      "installCommand": "curl -fsSL https://raw.githubusercontent.com/ShZbz/antigravity-dashboard/main/install.sh | bash",
+      "cloneCommand": "git clone https://github.com/ShZbz/antigravity-dashboard.git ~/.gemini/config/plugins/antigravity-pulse",
+      "logoUrl": "https://raw.githubusercontent.com/ShZbz/antigravity-dashboard/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "jinxingtaire/finder-explorer",
+      "owner": "jinxingtaire",
+      "repo": "finder-explorer",
+      "name": "Finder Explorer",
+      "pluginName": "finder-explorer",
+      "tagline": "Inline file cards & side-pane browser to reveal files in macOS Finder",
+      "taglineZh": "内联文件卡片与侧边栏文件浏览器，双击即可在 macOS Finder 中定位",
+      "description": "Antigravity MCP App plugin: inline file cards & side-pane browser to reveal files in macOS Finder on double-click",
+      "category": "workspace",
+      "surfaces": [
+        "aux_pane",
+        "inline"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "tags": [
+        "finder",
+        "files",
+        "explorer",
+        "macos"
+      ],
+      "featured": false,
+      "verified": true,
+      "repoUrl": "https://github.com/jinxingtaire/finder-explorer",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 8,
+      "forks": 1,
+      "updatedAt": "2026-11-24T15:49:13Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/jinxingtaire/finder-explorer.git ~/.gemini/config/plugins/finder-explorer",
+      "cloneCommand": "git clone https://github.com/jinxingtaire/finder-explorer.git ~/.gemini/config/plugins/finder-explorer",
+      "logoUrl": "https://raw.githubusercontent.com/jinxingtaire/finder-explorer/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "Seth-Worange/agy-liquid-monitor",
+      "owner": "Seth-Worange",
+      "repo": "agy-liquid-monitor",
+      "name": "AGY Liquid Monitor",
+      "pluginName": "agy-liquid-monitor",
+      "tagline": "Liquid Glass style read-only Antigravity status monitor for Windows",
+      "taglineZh": "面向 Windows 的 Liquid Glass 风格只读 Antigravity 状态监控面板",
+      "description": "Liquid Glass read-only Antigravity monitor for Windows",
+      "category": "telemetry",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "tags": [
+        "liquid-glass",
+        "monitor",
+        "windows",
+        "telemetry"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/Seth-Worange/agy-liquid-monitor",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 0,
+      "updatedAt": "2026-11-28T16:25:50Z",
+      "latestRelease": "v0.3.8",
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/Seth-Worange/agy-liquid-monitor.git ~/.gemini/config/plugins/agy-liquid-monitor",
+      "cloneCommand": "git clone https://github.com/Seth-Worange/agy-liquid-monitor.git ~/.gemini/config/plugins/agy-liquid-monitor",
+      "logoUrl": null,
+      "previewUrl": null
+    },
+    {
+      "id": "Sereneoned/antigravity-conversation-forker",
+      "owner": "Sereneoned",
+      "repo": "antigravity-conversation-forker",
+      "name": "Conversation Forker",
+      "pluginName": "conversation-forker",
+      "tagline": "Fork any Antigravity conversation from any turn into a new in-project session",
+      "taglineZh": "从任意对话轮次分叉当前会话为项目内全新对话（零依赖 Python 服务端）",
+      "description": "Fork any Google Antigravity desktop conversation from any turn into a new in-project conversation — MCP App UI plugin + zero-dependency Python server.",
+      "category": "workflow",
+      "surfaces": [
+        "aux_pane",
+        "inline"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "conversation",
+        "fork",
+        "branching",
+        "python"
+      ],
+      "featured": false,
+      "verified": true,
+      "repoUrl": "https://github.com/Sereneoned/antigravity-conversation-forker",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 0,
+      "updatedAt": "2026-11-27T10:26:08Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/Sereneoned/antigravity-conversation-forker.git ~/.gemini/config/plugins/conversation-forker",
+      "cloneCommand": "git clone https://github.com/Sereneoned/antigravity-conversation-forker.git ~/.gemini/config/plugins/conversation-forker",
+      "logoUrl": "https://raw.githubusercontent.com/Sereneoned/antigravity-conversation-forker/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "oynu/antigravity-usage-monitor",
+      "owner": "oynu",
+      "repo": "antigravity-usage-monitor",
+      "name": "Usage Monitor",
+      "pluginName": "antigravity-usage-monitor",
+      "tagline": "Native side-panel plugin tracking per-message & per-invocation token usage",
+      "taglineZh": "原生侧边栏插件，逐条消息与每次工具调用追踪 Token 消耗",
+      "description": "Native Antigravity MCP App side-panel plugin tracking per-message & per-invocation token usage",
+      "category": "telemetry",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "tokens",
+        "usage",
+        "telemetry",
+        "typescript"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/oynu/antigravity-usage-monitor",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "updatedAt": "2026-11-25T18:47:10Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/oynu/antigravity-usage-monitor.git ~/.gemini/config/plugins/antigravity-usage-monitor",
+      "cloneCommand": "git clone https://github.com/oynu/antigravity-usage-monitor.git ~/.gemini/config/plugins/antigravity-usage-monitor",
+      "logoUrl": null,
+      "previewUrl": null
+    },
+    {
+      "id": "LebedevLC/antigravity-usage-limits",
+      "owner": "LebedevLC",
+      "repo": "antigravity-usage-limits",
+      "name": "Usage Limits",
+      "pluginName": "usage-limits",
+      "tagline": "5h/weekly quota tracking via agy CLI, API USD estimation & spend analytics",
+      "taglineZh": "基于 agy CLI 的 5 小时/周配额追踪、API 费用估算与消费分析",
+      "description": "Antigravity MCP App plugin for real 5h/weekly quota tracking via agy CLI, API USD estimation, and hourly/daily/weekly spend analytics",
+      "category": "telemetry",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "quota",
+        "limits",
+        "usd",
+        "analytics"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/LebedevLC/antigravity-usage-limits",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "updatedAt": "2026-11-27T19:05:21Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/LebedevLC/antigravity-usage-limits.git ~/.gemini/config/plugins/usage-limits",
+      "cloneCommand": "git clone https://github.com/LebedevLC/antigravity-usage-limits.git ~/.gemini/config/plugins/usage-limits",
+      "logoUrl": "https://raw.githubusercontent.com/LebedevLC/antigravity-usage-limits/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "mustafaakben/antigravity-inline-editor",
+      "owner": "mustafaakben",
+      "repo": "antigravity-inline-editor",
+      "name": "Inline Editor",
+      "pluginName": "antigravity-inline-editor",
+      "tagline": "Inline Edits tab with autosave, find & replace, comment and quote actions",
+      "taglineZh": "桌面端内联编辑标签页，支持自动保存、查找替换、批注与引用",
+      "description": "Unofficial inline Edits tab for the Antigravity desktop app: autosave, find and replace, Comment and Quote.",
+      "category": "editor-preview",
+      "surfaces": [
+        "aux_pane",
+        "inline"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "editor",
+        "autosave",
+        "comment",
+        "quote"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/mustafaakben/antigravity-inline-editor",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "HTML",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "updatedAt": "2026-11-25T02:47:29Z",
+      "latestRelease": "v0.6.1",
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/mustafaakben/antigravity-inline-editor.git ~/.gemini/config/plugins/antigravity-inline-editor",
+      "cloneCommand": "git clone https://github.com/mustafaakben/antigravity-inline-editor.git ~/.gemini/config/plugins/antigravity-inline-editor",
+      "logoUrl": null,
+      "previewUrl": null
+    },
+    {
+      "id": "sbtxdy/win-explorer",
+      "owner": "sbtxdy",
+      "repo": "win-explorer",
+      "name": "Win Explorer",
+      "pluginName": "win-explorer",
+      "tagline": "Zero-dependency file explorer and interactive file card plugin for Windows",
+      "taglineZh": "面向 Windows 的零依赖文件浏览器与交互式文件卡片插件",
+      "description": "Zero-dependency Antigravity MCP App file explorer and interactive card plugin for Windows.",
+      "category": "workspace",
+      "surfaces": [
+        "aux_pane",
+        "inline"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "tags": [
+        "explorer",
+        "files",
+        "windows",
+        "zero-dependency"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/sbtxdy/win-explorer",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "updatedAt": "2026-11-28T09:01:40Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/sbtxdy/win-explorer.git ~/.gemini/config/plugins/win-explorer",
+      "cloneCommand": "git clone https://github.com/sbtxdy/win-explorer.git ~/.gemini/config/plugins/win-explorer",
+      "logoUrl": "https://raw.githubusercontent.com/sbtxdy/win-explorer/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "abm-dungtq/antigravity-context-monitor",
+      "owner": "abm-dungtq",
+      "repo": "antigravity-context-monitor",
+      "name": "Context Monitor",
+      "pluginName": "context-monitor",
+      "tagline": "Real-time context window monitoring and per-component token breakdown",
+      "taglineZh": "实时上下文窗口监控与各组件 Token 占比细粒度拆解",
+      "description": "Antigravity MCP App plugin for real-time context window monitoring and per-component token breakdown",
+      "category": "telemetry",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "context-window",
+        "tokens",
+        "breakdown"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/abm-dungtq/antigravity-context-monitor",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "license": "Unknown",
+      "stars": 1,
+      "forks": 0,
+      "updatedAt": "2026-11-26T08:14:55Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/abm-dungtq/antigravity-context-monitor.git ~/.gemini/config/plugins/context-monitor",
+      "cloneCommand": "git clone https://github.com/abm-dungtq/antigravity-context-monitor.git ~/.gemini/config/plugins/context-monitor",
+      "logoUrl": "https://raw.githubusercontent.com/abm-dungtq/antigravity-context-monitor/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "isdou/WorktreeCleaner",
+      "owner": "isdou",
+      "repo": "WorktreeCleaner",
+      "name": "WorktreeCleaner",
+      "pluginName": "WorktreeCleaner",
+      "tagline": "Native macOS Liquid Glass Git worktree inspector & safe cleaner",
+      "taglineZh": "原生 macOS Liquid Glass 风格 Git Worktree 检查器与安全清理工具",
+      "description": "Native macOS Liquid Glass Git worktree inspector & safe cleaner for AI coding agents + Antigravity MCP App plugin",
+      "category": "git-review",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "tags": [
+        "git",
+        "worktree",
+        "cleaner",
+        "swift",
+        "liquid-glass"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/isdou/WorktreeCleaner",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "updatedAt": "2026-11-25T12:23:07Z",
+      "latestRelease": "v1.0.1",
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/isdou/WorktreeCleaner.git ~/.gemini/config/plugins/WorktreeCleaner",
+      "cloneCommand": "git clone https://github.com/isdou/WorktreeCleaner.git ~/.gemini/config/plugins/WorktreeCleaner",
+      "logoUrl": null,
+      "previewUrl": null
+    },
+    {
+      "id": "DaMingD/antigravity-next-reply",
+      "owner": "DaMingD",
+      "repo": "antigravity-next-reply",
+      "name": "Next Reply",
+      "pluginName": "next-reply",
+      "tagline": "Renders clickable next-reply suggestion chips inline after agent turns",
+      "taglineZh": "在 Agent 回复结束时于对话内联渲染可点击的下一步回复建议芯片",
+      "description": "Google Antigravity MCP App plugin that renders clickable next-reply suggestion chips after agent turns.",
+      "category": "workflow",
+      "surfaces": [
+        "inline"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "suggestions",
+        "chips",
+        "inline",
+        "productivity"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/DaMingD/antigravity-next-reply",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": "Unknown",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-24T15:17:18Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/DaMingD/antigravity-next-reply.git ~/.gemini/config/plugins/next-reply",
+      "cloneCommand": "git clone https://github.com/DaMingD/antigravity-next-reply.git ~/.gemini/config/plugins/next-reply",
+      "logoUrl": "https://raw.githubusercontent.com/DaMingD/antigravity-next-reply/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "Rea1Felix/ios-phone-pane",
+      "owner": "Rea1Felix",
+      "repo": "ios-phone-pane",
+      "name": "iOS Phone Pane",
+      "pluginName": "ios-phone-pane",
+      "tagline": "Interactive 30fps iOS Simulator live preview pane inside Antigravity",
+      "taglineZh": "Antigravity 侧边栏内嵌交互式 30fps iOS 模拟器实时预览面板",
+      "description": "Interactive 30fps iOS Simulator preview pane for Google Antigravity (MCP App plugin powered by terminal-phone)",
+      "category": "mobile-qa",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "tags": [
+        "ios",
+        "simulator",
+        "preview",
+        "30fps"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/Rea1Felix/ios-phone-pane",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-23T08:24:31Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/Rea1Felix/ios-phone-pane.git ~/.gemini/config/plugins/ios-phone-pane",
+      "cloneCommand": "git clone https://github.com/Rea1Felix/ios-phone-pane.git ~/.gemini/config/plugins/ios-phone-pane",
+      "logoUrl": "https://raw.githubusercontent.com/Rea1Felix/ios-phone-pane/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "Rea1Felix/ios-agent-testers",
+      "owner": "Rea1Felix",
+      "repo": "ios-agent-testers",
+      "name": "iOS Agent Testers",
+      "pluginName": "ios-agent-testers",
+      "tagline": "Multi-persona iOS Simulator QA engine and live testing dashboard",
+      "taglineZh": "基于 fb-idb 与 simctl 的多角色 iOS 模拟器 QA 测试引擎及实时看板",
+      "description": "Multi-persona iOS Simulator QA engine and live Antigravity MCP App dashboard built on fb-idb and simctl",
+      "category": "mobile-qa",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos"
+      ],
+      "tags": [
+        "ios",
+        "qa",
+        "simulator",
+        "simctl"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/Rea1Felix/ios-agent-testers",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-23T18:23:59Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/Rea1Felix/ios-agent-testers.git ~/.gemini/config/plugins/ios-agent-testers",
+      "cloneCommand": "git clone https://github.com/Rea1Felix/ios-agent-testers.git ~/.gemini/config/plugins/ios-agent-testers",
+      "logoUrl": "https://raw.githubusercontent.com/Rea1Felix/ios-agent-testers/main/assets/logo.svg",
+      "previewUrl": null
+    },
+    {
+      "id": "meteatamel/hugo-preview-mcp-app",
+      "owner": "meteatamel",
+      "repo": "hugo-preview-mcp-app",
+      "name": "Hugo Preview",
+      "pluginName": "hugo-preview",
+      "tagline": "Start/stop Hugo server and preview or edit blog posts in the side panel",
+      "taglineZh": "在侧边栏中启停 Hugo 服务并实时预览、编辑博客文章",
+      "description": "Antigravity MCP App to start/stop Hugo and preview/edit blog posts in the side panel",
+      "category": "editor-preview",
+      "surfaces": [
+        "aux_pane"
+      ],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "tags": [
+        "hugo",
+        "blog",
+        "preview",
+        "static-site"
+      ],
+      "featured": false,
+      "verified": false,
+      "repoUrl": "https://github.com/meteatamel/hugo-preview-mcp-app",
+      "homepageUrl": "",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "license": "Unknown",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-26T13:19:16Z",
+      "latestRelease": null,
+      "hasInstallScript": false,
+      "installCommand": "git clone https://github.com/meteatamel/hugo-preview-mcp-app.git ~/.gemini/config/plugins/hugo-preview",
+      "cloneCommand": "git clone https://github.com/meteatamel/hugo-preview-mcp-app.git ~/.gemini/config/plugins/hugo-preview",
+      "logoUrl": "https://raw.githubusercontent.com/meteatamel/hugo-preview-mcp-app/main/assets/logo.svg",
+      "previewUrl": null
+    }
+  ]
+}
