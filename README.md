@@ -11,7 +11,7 @@ Open directory and registry for **Google Antigravity MCP Apps** (SEP-1865 + `com
 - **One-Click Install Commands**: Copies each plugin's `install.sh` one-liner or `~/.gemini/config/plugins/<name>` `git clone` command, plus an *Ask Antigravity* install prompt.
 - **Live GitHub README Viewer**: Fetches and renders `README.md` (and `README.zh-CN.md` when available) with edge caching on Cloudflare Workers.
 - **Interactive GitHub Inspector (`/submit`)**: Validates any public GitHub repository (`plugin.json`, `mcp_config.json`, `install.sh`, `README.md`) and generates a ready-to-submit `registry/apps.json` entry.
-- **Automated Daily Sync**: GitHub Actions workflow refreshes GitHub stars, releases, logos, previews, and install metadata in `registry/apps.json`.
+- **Automated Daily Sync & Live Pull**: Driven by a local Antigravity scheduled automation (daily at 11:00 AM `Asia/Shanghai`) that runs `npm run sync:registry`, commits/pushes to GitHub, and deploys via `cf deploy`, while the Worker dynamically fetches the latest `registry/apps.json` from GitHub with edge caching.
 
 ## Development
 
