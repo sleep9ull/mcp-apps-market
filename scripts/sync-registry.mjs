@@ -34,6 +34,24 @@ function getGitHubToken() {
 
 const token = getGitHubToken();
 
+async function fetchWithRetry(url, options = {}, retries = 2) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fetch(url, {
+        ...options,
+        signal: AbortSignal.timeout(15000),
+      });
+    } catch (err) {
+      if (attempt === retries) {
+        console.warn(`⚠️  Fetch failed for ${url}: ${err?.message || err}`);
+        return null;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
+    }
+  }
+  return null;
+}
+
 async function ghFetchJson(url) {
   const headers = {
     Accept: "application/vnd.github+json",
@@ -42,29 +60,39 @@ async function ghFetchJson(url) {
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  const res = await fetch(url, { headers });
-  if (!res.ok) {
+  const res = await fetchWithRetry(url, { headers });
+  if (!res || !res.ok) {
     return null;
   }
-  return res.json();
+  try {
+    return await res.json();
+  } catch (err) {
+    console.warn(`⚠️  JSON read failed for ${url}: ${err?.message || err}`);
+    return null;
+  }
 }
 
 async function rawExists(owner, repo, branch, filePath) {
   const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(url, {
     method: "HEAD",
     headers: { "User-Agent": "mcp-apps-market-sync" },
   });
-  return res.ok;
+  return Boolean(res?.ok);
 }
 
 async function fetchRawText(owner, repo, branch, filePath) {
   const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(url, {
     headers: { "User-Agent": "mcp-apps-market-sync" },
   });
-  if (!res.ok) return null;
-  return res.text();
+  if (!res || !res.ok) return null;
+  try {
+    return await res.text();
+  } catch (err) {
+    console.warn(`⚠️  Text read failed for ${url}: ${err?.message || err}`);
+    return null;
+  }
 }
 
 async function fetchRawJson(owner, repo, branch, filePath) {
